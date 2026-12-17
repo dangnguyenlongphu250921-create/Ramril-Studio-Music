@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#102D40">
+  <meta name="description" content="RAMRIL MUSIC — Trình phát nhạc cá nhân ngoại tuyến, lưu trữ trực tiếp trên thiết bị.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>RAMRIL MUSIC</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="apple-touch-icon" href="./assets/icon.svg">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="app-header">
+      <button type="button" class="brand" id="brandBtn" aria-label="RAMRIL MUSIC - Về thư viện">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+            <circle cx="16" cy="16" r="13.5" stroke="#C6A35D" stroke-width="1.6"/>
+            <circle cx="16" cy="16" r="5" fill="#173D50" stroke="#E9D8A7" stroke-width="1.2"/>
+            <circle cx="16" cy="16" r="1.8" fill="#C6A35D"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-primary">RAMRIL</span>
+          <span class="brand-accent">MUSIC</span>
+        </span>
+      </button>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="openHistoryBtn" aria-label="Lịch sử nghe nhạc" title="Lịch sử nghe nhạc">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <polyline points="12 7 12 12 15.5 14"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="openSettingsBtn" aria-label="Cài đặt" title="Cài đặt">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 .99-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51.99H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main" id="libraryView">
+      <!-- Toolbar: Search + Import -->
+      <section class="library-controls" aria-label="Tìm kiếm và nhập nhạc">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="20" y1="20" x2="16.5" y2="16.5"/>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Tìm bài hát hoặc nghệ sĩ..."
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Tìm bài hát theo tên hoặc nghệ sĩ"
+          >
+          <button type="button" class="clear-search-btn hidden" id="clearSearchBtn" aria-label="Xóa tìm kiếm">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <button type="button" class="btn-import" id="importMusicBtn" aria-label="Import nhạc từ thiết bị">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 16V4"/>
+            <polyline points="7 9 12 4 17 9"/>
+            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+          </svg>
+          <span>Import</span>
+        </button>
+        <input
+          type="file"
+          id="fileInput"
+          class="sr-only"
+          accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac,.opus,.webm"
+          multiple
+        >
+      </section>
+
+      <!-- Two Category Tabs -->
+      <nav class="category-tabs" role="tablist" aria-label="Danh mục thư viện">
+        <button
+          type="button"
+          class="category-tab"
+          role="tab"
+          id="tabFrequent"
+          data-category="frequent"
+          aria-selected="false"
+        >
+          <span class="tab-label">Nghe nhiều</span>
+          <span class="tab-count" id="countFrequent">0</span>
+        </button>
+        <button
+          type="button"
+          class="category-tab"
+          role="tab"
+          id="tabLessUsed"
+          data-category="less_used"
+          aria-selected="true"
+        >
+          <span class="tab-label">Ít dùng</span>
+          <span class="tab-count" id="countLessUsed">0</span>
+        </button>
+      </nav>
+
+      <!-- Song List -->
+      <section class="song-list-section" aria-label="Danh sách bài hát">
+        <div class="song-list" id="songList"></div>
+
+        <!-- Empty State -->
+        <div class="empty-state hidden" id="emptyState">
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
+              <circle cx="32" cy="32" r="28" stroke="#C6A35D" stroke-width="1.6" stroke-dasharray="4 4"/>
+              <path d="M36 20v20a6 6 0 1 1-3-5.2V20l13-3.5v5.8L36 25" stroke="#E9D8A7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p class="empty-title" id="emptyTitle">Your library is empty</p>
+          <p class="empty-subtitle" id="emptySubtitle">Chọn file âm thanh từ thiết bị để thêm vào thư viện cá nhân.</p>
+          <button type="button" class="btn-primary" id="emptyImportBtn">Import Music</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- History View -->
+    <main class="app-main hidden" id="historyView" aria-label="Lịch sử nghe gần đây">
+      <div class="subview-header">
+        <button type="button" class="icon-btn back-btn" id="closeHistoryBtn" aria-label="Quay lại thư viện">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <div class="subview-title-group">
+          <h1 class="subview-title">Lịch sử nghe</h1>
+          <span class="subview-meta" id="historyCountLabel">0 lượt phát gần đây</span>
+        </div>
+      </div>
+
+      <div class="history-list" id="historyList"></div>
+
+      <div class="empty-state hidden" id="historyEmptyState">
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="50" height="50" fill="none">
+            <circle cx="32" cy="32" r="24" stroke="#C6A35D" stroke-width="1.6"/>
+            <polyline points="32 18 32 32 42 38" stroke="#E9D8A7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="empty-title">No listening history yet</p>
+        <p class="empty-subtitle">Các bài hát bạn đã phát sẽ xuất hiện tại đây.</p>
+      </div>
+    </main>
+
+    <!-- Fixed Bottom Music Player -->
+    <footer class="player-dock" id="playerDock" aria-label="Trình phát nhạc">
+      <!-- Track Info + Controls Row -->
+      <div class="player-top-row">
+        <div class="player-track">
+          <div class="player-disc" id="playerDisc" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+              <circle cx="18" cy="18" r="16" fill="#173D50" stroke="#C6A35D" stroke-width="1.2"/>
+              <path d="M20.5 11.5v10.2a3.2 3.2 0 1 1-1.8-2.9v-7.3l6.2-1.7v2.8l-4.4 1.2z" fill="#E9D8A7"/>
+            </svg>
+          </div>
+          <div class="player-meta">
+            <div class="player-title" id="playerTitle">No song selected</div>
+            <div class="player-artist" id="playerArtist">Chọn một bài hát để bắt đầu</div>
+          </div>
+        </div>
+
+        <div class="player-controls">
+          <button type="button" class="ctrl-btn ctrl-icon" id="shuffleBtn" aria-label="Phát ngẫu nhiên: Tắt" title="Shuffle">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 3 21 3 21 8"/>
+              <line x1="4" y1="20" x2="21" y2="3"/>
+              <polyline points="21 16 21 21 16 21"/>
+              <line x1="15" y1="15" x2="21" y2="21"/>
+              <line x1="4" y1="4" x2="9" y2="9"/>
+            </svg>
+          </button>
+
+          <button type="button" class="ctrl-btn ctrl-icon" id="prevBtn" aria-label="Bài trước" title="Previous" disabled>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <rect x="5" y="5" width="2.4" height="14" rx="1"/>
+              <path d="M18.5 5.6a.9.9 0 0 0-1.4-.7L8.4 11.3a.9.9 0 0 0 0 1.4l8.7 6.4a.9.9 0 0 0 1.4-.7V5.6z"/>
+            </svg>
+          </button>
+
+          <button type="button" class="ctrl-btn ctrl-play" id="playPauseBtn" aria-label="Phát nhạc" title="Play/Pause" disabled>
+            <svg id="playIcon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+              <path d="M7 5.3a.9.9 0 0 1 1.38-.76l10.8 6.7a.9.9 0 0 1 0 1.52l-10.8 6.7A.9.9 0 0 1 7 18.7V5.3z"/>
+            </svg>
+            <svg id="pauseIcon" class="hidden" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+              <rect x="6" y="5" width="4.4" height="14" rx="1.2"/>
+              <rect x="13.6" y="5" width="4.4" height="14" rx="1.2"/>
+            </svg>
+          </button>
+
+          <button type="button" class="ctrl-btn ctrl-icon" id="nextBtn" aria-label="Bài tiếp theo" title="Next" disabled>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <rect x="16.6" y="5" width="2.4" height="14" rx="1"/>
+              <path d="M5.5 5.6a.9.9 0 0 1 1.4-.7l8.7 6.4a.9.9 0 0 1 0 1.4l-8.7 6.4a.9.9 0 0 1-1.4-.7V5.6z"/>
+            </svg>
+          </button>
+
+          <button type="button" class="ctrl-btn ctrl-icon" id="repeatBtn" aria-label="Chế độ lặp: Tắt" title="Repeat">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="17 1 21 5 17 9"/>
+              <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+              <polyline points="7 23 3 19 7 15"/>
+              <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+            </svg>
+            <span class="repeat-one-badge hidden" id="repeatOneBadge">1</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Seek Bar Row -->
+      <div class="seek-row">
+        <span class="time-label" id="currentTimeLabel">0:00</span>
+        <input
+          type="range"
+          id="seekBar"
+          class="seek-bar"
+          min="0"
+          max="0"
+          step="0.1"
+          value="0"
+          aria-label="Thanh tiến trình phát nhạc"
+          disabled
+        >
+        <span class="time-label" id="durationLabel">0:00</span>
+      </div>
+
+      <!-- 5 Independent Speed Buttons -->
+      <div class="speed-row" role="group" aria-label="Tốc độ phát">
+        <button type="button" class="speed-btn active" data-speed="1">1×</button>
+        <button type="button" class="speed-btn" data-speed="1.25">1.25×</button>
+        <button type="button" class="speed-btn" data-speed="1.5">1.5×</button>
+        <button type="button" class="speed-btn" data-speed="1.75">1.75×</button>
+        <button type="button" class="speed-btn" data-speed="2">2×</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Hidden Audio Element -->
+  <audio id="audioPlayer" preload="metadata"></audio>
+
+  <!-- Modal: Song Settings Menu -->
+  <div class="modal-backdrop hidden" id="songSettingsModal" role="dialog" aria-modal="true" aria-labelledby="songSettingsTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-heading">
+          <h2 class="modal-title" id="songSettingsTitle">Tùy chỉnh bài hát</h2>
+          <p class="modal-subtitle" id="songSettingsSubtitle"></p>
+        </div>
+        <button type="button" class="icon-btn modal-close" data-close="songSettingsModal" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="menu-list">
+        <button type="button" class="menu-item" id="actionRenameBtn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/>
+          </svg>
+          <span>Đổi tên</span>
+        </button>
+
+        <button type="button" class="menu-item" id="actionEditArtistBtn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/>
+          </svg>
+          <span>Chỉnh sửa nghệ sĩ</span>
+        </button>
+
+        <button type="button" class="menu-item" id="actionMoveCategoryBtn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="17 1 21 5 17 9"/>
+            <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+            <polyline points="7 23 3 19 7 15"/>
+            <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+          </svg>
+          <span id="actionMoveCategoryLabel">Chuyển sang Nghe nhiều</span>
+        </button>
+
+        <div class="menu-divider"></div>
+
+        <button type="button" class="menu-item danger" id="actionDeleteBtn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="3 6 5 6 21 6"/>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+            <path d="M10 11v6"/>
+            <path d="M14 11v6"/>
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+          </svg>
+          <span>Xóa bài hát</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Song Metadata (Rename / Artist) -->
+  <div class="modal-backdrop hidden" id="editFieldModal" role="dialog" aria-modal="true" aria-labelledby="editFieldTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="editFieldTitle">Chỉnh sửa</h2>
+        <button type="button" class="icon-btn modal-close" data-close="editFieldModal" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <form id="editFieldForm" class="modal-form">
+        <label class="field-label" for="editFieldInput" id="editFieldLabel">Tên mới</label>
+        <input type="text" id="editFieldInput" class="text-input" maxlength="160" autocomplete="off">
+        <p class="field-error hidden" id="editFieldError"></p>
+        <p class="field-hint" id="editFieldHint"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" data-close="editFieldModal">Hủy</button>
+          <button type="submit" class="btn-primary">Lưu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Confirm Delete Song -->
+  <div class="modal-backdrop hidden" id="deleteConfirmModal" role="dialog" aria-modal="true" aria-labelledby="deleteConfirmTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title warn" id="deleteConfirmTitle">Xác nhận xóa nhạc</h2>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-text">
+          Bạn có chắc chắn muốn xóa bài hát này khỏi RAMRIL MUSIC? Dữ liệu nhạc đã import và thông tin liên quan sẽ bị xóa khỏi thư viện. Thao tác này không thể hoàn tác.
+        </p>
+        <div class="confirm-target">
+          <div class="confirm-target-name" id="deleteSongName"></div>
+          <div class="confirm-target-artist" id="deleteSongArtist"></div>
+        </div>
+        <p class="field-hint">Lưu ý: Thao tác này chỉ xóa bản sao trong RAMRIL MUSIC, không xóa file gốc trên điện thoại.</p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" data-close="deleteConfirmModal">Hủy</button>
+        <button type="button" class="btn-danger" id="confirmDeleteSongBtn">Xóa nhạc</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Global Settings (Storage + Backup & Restore) -->
+  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <h2 class="modal-title" id="settingsModalTitle">Cài đặt</h2>
+        <button type="button" class="icon-btn modal-close" data-close="settingsModal" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="settings-section">
+        <h3 class="settings-heading">Bộ nhớ thiết bị</h3>
+        <div class="storage-card">
+          <div class="storage-row">
+            <span>Tổng bài hát đã lưu</span>
+            <strong id="storageSongCount">0</strong>
+          </div>
+          <div class="storage-row">
+            <span>Dung lượng ước tính đang dùng</span>
+            <strong id="storageUsageText">Đang kiểm tra...</strong>
+          </div>
+          <div class="storage-bar-track">
+            <div class="storage-bar-fill" id="storageBarFill"></div>
+          </div>
+          <div class="storage-row storage-persist-row">
+            <span>Lưu trữ bền vững (Persistent)</span>
+            <span id="persistStatusText">Chưa rõ</span>
+          </div>
+          <button type="button" class="btn-secondary btn-sm" id="requestPersistBtn">Yêu cầu lưu trữ bền vững</button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3 class="settings-heading">Backup &amp; Restore</h3>
+        <p class="settings-desc">
+          Đóng gói toàn bộ file nhạc thật, metadata, phân loại, lượt phát, lịch sử và cài đặt thành một file <code>RAMRIL_MUSIC_BACKUP.zip</code> để bảo vệ dữ liệu cá nhân.
+        </p>
+
+        <div class="backup-actions">
+          <button type="button" class="btn-primary" id="createBackupBtn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+            </svg>
+            <span>Create Backup</span>
+          </button>
+
+          <button type="button" class="btn-secondary" id="restoreBackupBtn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 16V4"/>
+              <polyline points="7 9 12 4 17 9"/>
+              <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+            </svg>
+            <span>Restore Backup</span>
+          </button>
+          <input type="file" id="restoreFileInput" class="sr-only" accept=".zip,application/zip">
+        </div>
+
+        <div class="progress-box hidden" id="backupProgressBox">
+          <div class="progress-label" id="backupProgressLabel">Đang chuẩn bị...</div>
+          <div class="storage-bar-track">
+            <div class="storage-bar-fill" id="backupProgressFill"></div>
+          </div>
+          <div class="progress-detail" id="backupProgressDetail">0 / 0</div>
+        </div>
+      </div>
+
+      <div class="settings-footer-note">
+        RAMRIL MUSIC hoạt động hoàn toàn ngoại tuyến trên thiết bị của bạn. Không có dữ liệu hoặc file nhạc nào được gửi lên máy chủ.
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Restore Preview & Choice -->
+  <div class="modal-backdrop hidden" id="restorePreviewModal" role="dialog" aria-modal="true" aria-labelledby="restorePreviewTitle">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <h2 class="modal-title" id="restorePreviewTitle">Xem trước bản sao lưu</h2>
+        <button type="button" class="icon-btn modal-close" data-close="restorePreviewModal" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="preview-grid">
+          <div class="preview-stat">
+            <span class="preview-value" id="previewTotalSongs">0</span>
+            <span class="preview-label">Tổng bài hát</span>
+          </div>
+          <div class="preview-stat">
+            <span class="preview-value" id="previewFrequent">0</span>
+            <span class="preview-label">Nghe nhiều</span>
+          </div>
+          <div class="preview-stat">
+            <span class="preview-value" id="previewLessUsed">0</span>
+            <span class="preview-label">Ít dùng</span>
+          </div>
+          <div class="preview-stat">
+            <span class="preview-value" id="previewHistory">0</span>
+            <span class="preview-label">Lịch sử nghe</span>
+          </div>
+        </div>
+
+        <p class="preview-meta" id="previewMetaText"></p>
+
+        <div class="preview-warning hidden" id="previewErrorsBox"></div>
+
+        <div class="restore-modes">
+          <div class="restore-mode-card">
+            <h4>Merge (Gộp dữ liệu)</h4>
+            <p>Giữ nguyên thư viện hiện tại, chỉ thêm các bài hát chưa có từ bản sao lưu. Không tự động ghi đè.</p>
+            <button type="button" class="btn-primary" id="confirmMergeRestoreBtn">Khôi phục kiểu Merge</button>
+          </div>
+
+          <div class="restore-mode-card danger-card">
+            <h4>Replace (Thay thế toàn bộ)</h4>
+            <p>Xóa thư viện hiện tại và thay thế hoàn toàn bằng dữ liệu trong bản sao lưu.</p>
+            <button type="button" class="btn-danger" id="openReplaceConfirmBtn">Khôi phục kiểu Replace</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Final Confirmation for Replace Restore -->
+  <div class="modal-backdrop hidden" id="replaceConfirmModal" role="dialog" aria-modal="true" aria-labelledby="replaceConfirmTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title warn" id="replaceConfirmTitle">Xác nhận thay thế thư viện</h2>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-text">
+          Thao tác Replace sẽ xóa toàn bộ bài hát, lượt phát, lịch sử và cài đặt hiện có trên thiết bị này, sau đó thay bằng dữ liệu từ bản sao lưu. Bạn chắc chắn muốn tiếp tục?
+        </p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" data-close="replaceConfirmModal">Hủy</button>
+        <button type="button" class="btn-danger" id="confirmReplaceRestoreBtn">Xác nhận Replace</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Import Duplicate Warning -->
+  <div class="modal-backdrop hidden" id="duplicateConfirmModal" role="dialog" aria-modal="true" aria-labelledby="duplicateConfirmTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title warn" id="duplicateConfirmTitle">Phát hiện file trùng</h2>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-text" id="duplicateMessage"></p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="skipDuplicateBtn">Bỏ qua file này</button>
+        <button type="button" class="btn-primary" id="importDuplicateAnywayBtn">Vẫn thêm bản mới</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts (relative paths for GitHub Pages) -->
+  <script src="./js/zip.js"></script>
+  <script src="./js/storage.js"></script>
+  <script src="./js/library.js"></script>
+  <script src="./js/history.js"></script>
+  <script src="./js/player.js"></script>
+  <script src="./js/backup.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
